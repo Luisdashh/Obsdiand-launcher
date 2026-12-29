@@ -12,6 +12,8 @@
     <application
         android:theme="@style/AppTheme"
         android:label="OBSIDIAN"
+             android:icon="@drawable/ic_launcher"
+     android:roundIcon="@drawable/ic_launcher"
         android:allowBackup="false"
         android:supportsRtl="true">
         <activity
