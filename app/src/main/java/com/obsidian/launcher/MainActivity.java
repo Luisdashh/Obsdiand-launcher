@@ -533,5 +533,174 @@ public class MainActivity extends Activity {
                     if (SEGMENTS[value][s]) {
                         drawSegment(c, x, y, w, h, halfH, t, g, s);
                     }
-                }
-                p.clearShado
+                }                p.clearShadowLayer();
+            }
+        }
+
+        void drawSegment(Canvas c, float x, float y, float w, float h, float halfH, float t, float g, int seg) {
+            float ht = t / 2f;
+            Path path = new Path();
+            switch (seg) {
+                case 0:
+                    path.moveTo(x + ht + g, y + ht);
+                    path.lineTo(x + t + g, y);
+                    path.lineTo(x + w - t - g, y);
+                    path.lineTo(x + w - ht - g, y + ht);
+                    path.lineTo(x + w - t - g, y + t);
+                    path.lineTo(x + t + g, y + t);
+                    break;
+                case 1:
+                    path.moveTo(x + w - ht, y + ht + g);
+                    path.lineTo(x + w, y + t + g);
+                    path.lineTo(x + w, y + halfH - g);
+                    path.lineTo(x + w - ht, y + halfH - ht * 0.2f);
+                    path.lineTo(x + w - t, y + halfH - ht - g);
+                    path.lineTo(x + w - t, y + t + g);
+                    break;
+                case 2:
+                    path.moveTo(x + w - ht, y + halfH + ht * 0.2f);
+                    path.lineTo(x + w, y + halfH + g);
+                    path.lineTo(x + w, y + h - t - g);
+                    path.lineTo(x + w - ht, y + h - ht - g);
+                    path.lineTo(x + w - t, y + h - t - g);
+                    path.lineTo(x + w - t, y + halfH + ht + g);
+                    break;
+                case 3:
+                    path.moveTo(x + ht + g, y + h - ht);
+                    path.lineTo(x + t + g, y + h - t);
+                    path.lineTo(x + w - t - g, y + h - t);
+                    path.lineTo(x + w - ht - g, y + h - ht);
+                    path.lineTo(x + w - t - g, y + h);
+                    path.lineTo(x + t + g, y + h);
+                    break;
+                case 4:
+                    path.moveTo(x + ht, y + halfH + ht * 0.2f);
+                    path.lineTo(x + t, y + halfH + ht + g);
+                    path.lineTo(x + t, y + h - t - g);
+                    path.lineTo(x + ht, y + h - ht - g);
+                    path.lineTo(x, y + h - t - g);
+                    path.lineTo(x, y + halfH + g);
+                    break;
+                case 5:
+                    path.moveTo(x + ht, y + ht + g);
+                    path.lineTo(x + t, y + t + g);
+                    path.lineTo(x + t, y + halfH - ht - g);
+                    path.lineTo(x + ht, y + halfH - ht * 0.2f);
+                    path.lineTo(x, y + halfH - g);
+                    path.lineTo(x, y + t + g);
+                    break;
+                case 6:
+                    path.moveTo(x + ht + g, y + halfH);
+                    path.lineTo(x + t + g, y + halfH - ht);
+                    path.lineTo(x + w - t - g, y + halfH - ht);
+                    path.lineTo(x + w - ht - g, y + halfH);
+                    path.lineTo(x + w - t - g, y + halfH + ht);
+                    path.lineTo(x + t + g, y + halfH + ht);
+                    break;
+            }
+            path.close();
+            c.drawPath(path, p);
+        }
+
+        void drawStatusIcons(Canvas c, float x, float y) {
+            float size = d(28);
+            float spacing = d(48);
+
+            drawWifiIcon(c, x + size * 0.5f, y, size, wifiOn);
+            drawEthernetIcon(c, x + size * 0.5f + spacing, y, size, ethOn);
+            drawBluetoothIcon(c, x + size * 0.5f + spacing * 2f, y, size, btOn);
+        }
+
+        void drawWifiIcon(Canvas c, float cx, float cy, float s, boolean active) {
+            int color = active ? 0xFFFFFFFF : 0xFF4D5158;
+            iconPaint.setColor(color);
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setStrokeCap(Paint.Cap.ROUND);
+            iconPaint.setStrokeWidth(d(2.4f));
+            if (active) iconPaint.setShadowLayer(d(8), 0, 0, 0x88FFFFFF);
+            else iconPaint.clearShadowLayer();
+
+            float baseY = cy + s * 0.28f;
+            float[] radii = {s * 0.26f, s * 0.45f, s * 0.64f};
+            for (float r : radii) {
+                RectF rect = new RectF(cx - r, baseY - r, cx + r, baseY + r);
+                c.drawArc(rect, 225, 90, false, iconPaint);
+            }
+            iconPaint.setStyle(Paint.Style.FILL);
+            c.drawCircle(cx, baseY, d(2.6f), iconPaint);
+            iconPaint.clearShadowLayer();
+        }
+
+        void drawEthernetIcon(Canvas c, float cx, float cy, float s, boolean active) {
+            int color = active ? 0xFFFFFFFF : 0xFF4D5158;
+            iconPaint.setColor(color);
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setStrokeCap(Paint.Cap.ROUND);
+            iconPaint.setStrokeJoin(Paint.Join.ROUND);
+            iconPaint.setStrokeWidth(d(2.3f));
+            if (active) iconPaint.setShadowLayer(d(8), 0, 0, 0x88FFFFFF);
+            else iconPaint.clearShadowLayer();
+
+            float hw = s * 0.40f;
+            float hh = s * 0.34f;
+            float notchW = s * 0.16f;
+            float notchH = s * 0.10f;
+            Path port = new Path();
+            port.moveTo(cx - hw, cy - hh);
+            port.lineTo(cx + hw, cy - hh);
+            port.lineTo(cx + hw, cy + hh - notchH);
+            port.lineTo(cx + notchW, cy + hh - notchH);
+            port.lineTo(cx + notchW, cy + hh);
+            port.lineTo(cx - notchW, cy + hh);
+            port.lineTo(cx - notchW, cy + hh - notchH);
+            port.lineTo(cx - hw, cy + hh - notchH);
+            port.close();
+            c.drawPath(port, iconPaint);
+
+            iconPaint.setStrokeWidth(d(1.8f));
+            c.drawLine(cx - s * 0.22f, cy - hh, cx - s * 0.22f, cy - hh + s * 0.16f, iconPaint);
+            c.drawLine(cx - s * 0.07f, cy - hh, cx - s * 0.07f, cy - hh + s * 0.16f, iconPaint);
+            c.drawLine(cx + s * 0.07f, cy - hh, cx + s * 0.07f, cy - hh + s * 0.16f, iconPaint);
+            c.drawLine(cx + s * 0.22f, cy - hh, cx + s * 0.22f, cy - hh + s * 0.16f, iconPaint);
+            iconPaint.clearShadowLayer();
+        }
+
+        void drawBluetoothIcon(Canvas c, float cx, float cy, float s, boolean active) {
+            int color = active ? 0xFFFFFFFF : 0xFF4D5158;
+            iconPaint.setColor(color);
+            iconPaint.setStyle(Paint.Style.STROKE);
+            iconPaint.setStrokeCap(Paint.Cap.ROUND);
+            iconPaint.setStrokeJoin(Paint.Join.ROUND);
+            iconPaint.setStrokeWidth(d(2.3f));
+            if (active) iconPaint.setShadowLayer(d(8), 0, 0, 0x88FFFFFF);
+            else iconPaint.clearShadowLayer();
+
+            float hh = s * 0.44f;
+            float hw = s * 0.26f;
+            Path bt = new Path();
+            bt.moveTo(cx - hw, cy - hh * 0.46f);
+            bt.lineTo(cx + hw, cy + hh * 0.46f);
+            bt.lineTo(cx, cy + hh);
+            bt.lineTo(cx, cy - hh);
+            bt.lineTo(cx + hw, cy - hh * 0.46f);
+            bt.lineTo(cx - hw, cy + hh * 0.46f);
+            c.drawPath(bt, iconPaint);
+            iconPaint.clearShadowLayer();
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                touchY = e.getY();
+                return true;
+            }
+            if (e.getAction() == MotionEvent.ACTION_UP) {
+                float dy = e.getY() - touchY;
+                if (Math.abs(dy) > d(18)) move(dy < 0 ? 1 : -1);
+                else if (e.getX() > getWidth() * 0.48f) openSelected();
+                return true;
+            }
+            return true;
+        }
+    }
+}
